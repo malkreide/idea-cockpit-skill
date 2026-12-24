@@ -2,7 +2,7 @@
 
 # idea-cockpit-skill
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue)
+![Version](https://img.shields.io/badge/version-2.2.0-blue)
 ![Lizenz](https://img.shields.io/badge/lizenz-MIT-green)
 ![Claude Skill](https://img.shields.io/badge/claude-skill-orange)
 
@@ -14,7 +14,7 @@
 
 Der **Idea Cockpit Skill** implementiert das «Idea Flight Deck» Framework — ein schlankes, meinungsstarkes System, das Ideen über ein Reifegrad-Modell direkt in Notion verwaltet.
 
-Statt eines chaotischen Notizhaufens durchläuft jede Idee definierte Stufen: vom rohen **Funken** (🌱) über ein **Konzept** (🧩) und einen **Plan** (🗺️) bis zu **Aktiv** (🚀) — mit einem harten Limit von 3 aktiven Ideen gleichzeitig. Ideen, die noch nicht reif sind, werden bewusst **eingefroren** (❄️) statt gelöscht.
+Statt eines chaotischen Notizhaufens durchläuft jede Idee definierte Stufen: vom rohen **Funken** (🌱) über ein **Konzept** (🧩) und einen **Plan** (🗺️) bis zu **Aktiv** (🚀) und schliesslich **Umgesetzt** (✅). Eine kurze **Focus**-Liste (max. 7 Ideen, davon max. 3 strategische Vorhaben) hält die Prioritäten eng. Ideen, die noch nicht reif sind, werden bewusst **eingefroren** (❄️) statt gelöscht.
 
 Claude übernimmt die Erfassung, Triage und das Weekly Ritual — du bleibst fokussiert auf die eigentliche Arbeit.
 
@@ -23,10 +23,11 @@ Claude übernimmt die Erfassung, Triage und das Weekly Ritual — du bleibst fok
 ## Funktionen
 
 - **Schnelle Erfassung** — Neue Idee in Notion in unter 30 Sekunden, mit nur 2 Fragen
-- **Reifegrad-Modell** — 5 Stufen vom rohen Funken bis zum aktiven Projekt
-- **3-Aktiv-Limit** — Erzwingt Fokus; Beförderung erst nach Kapazitätsprüfung
+- **Reifegrad-Modell** — 6 Stufen vom rohen Funken bis zur umgesetzten Idee
+- **Focus-Limit** — Max. 7 Ideen im Fokus, jede mit nächstem Schritt und Review-Datum; du entscheidest, Claude schlägt vor
 - **Weekly Ritual** — Strukturierte 15-Minuten-Routine jeden Montag für Triage und Fortschritt
 - **Quarterly Review** — Mustererkennung bei lang ruhenden Funken
+- **Zusammenspiel mit einem Begleit-Skill** — Optionale Übergabe aus [idea-synthesis](https://github.com/malkreide/idea-synthesis-skill)
 - **Direkte Notion-Integration** — Kein Copy-Paste; Claude schreibt direkt in deine Datenbank
 - **Anti-Ausarbeitungs-Prinzip** — Erst erfassen, dann entwickeln
 
@@ -47,20 +48,30 @@ Claude übernimmt die Erfassung, Triage und das Weekly Ritual — du bleibst fok
 
 Erstelle eine neue Notion-Datenbank (oder dupliziere eine Vorlage) mit diesen Eigenschaften:
 
-| Eigenschaft | Typ | Optionen |
+| Eigenschaft (Name in SKILL.md) | Typ | Optionen |
 |---|---|---|
-| Titel | Title | — |
-| Reifegrad | Select | 🌱 Funke, 🧩 Konzept, 🗺️ Plan, 🚀 Aktiv, ❄️ Eingefroren |
-| Nächster Schritt | Rich Text | — |
-| Bereich | Select | Deine Arbeitsbereiche (z.B. SAM, Persönlich) |
-| Energie | Select | ⚡ Hoch, 🔋 Mittel, 🪫 Niedrig |
-| Notizen | Rich Text | — |
+| Titel (`Title`) | Title | — |
+| Idee (`Idea`) | Rich Text | — |
+| Reifegrad (`Maturity`) | Select | 🌱 Funke, 🧩 Konzept, 🗺️ Plan, 🚀 Aktiv, ✅ Umgesetzt, ❄️ Eingefroren |
+| Nächster Schritt (`Next Step`) | Rich Text | — |
+| Bereich (`Area`) | Select | Deine Arbeitsbereiche (z.B. Arbeit, Persönlich) |
+| Energie (`Energy`) | Select | ⚡ Hoch, 🔋 Mittel, 🪫 Niedrig |
+| Focus (`Focus`) | Checkbox | — |
+| Review-Datum (`Review Date`) | Date | — |
+| Erstellt (`Created`) | Created time | — |
+| Zuletzt bewegt (`Last Moved`) | Last edited time | — |
+
+`SKILL.md` verwendet die englischen Namen und Optionen. Wenn du deine Datenbank auf Deutsch führst, passe die Namen in `SKILL.md` an.
+
+Optional: Topics, Tags, Status, URL, vier Scores (strategischer Wert, Machbarkeit, Lernwert, Evidenz) mit Formel «Priority Score» und Relationen zu deinen eigenen Datenbanken. Siehe Schema in [SKILL.md](SKILL.md#database-schema).
+
+**Umstieg von v1?** Benenne `Notizen` in `Idee` um, ergänze beim Reifegrad die Option `✅ Umgesetzt` und füge `Focus` und `Review-Datum` hinzu. Vermerke zum Einfrieren oder Abschliessen stehen ab v2 im Seiteninhalt.
 
 ### Schritt 2: Notion-IDs ermitteln
 
 1. Öffne deine Notion-Datenbank im Browser
 2. Kopiere die Datenbank-ID aus der URL:  
-   `https://www.notion.so/**5ca924784c654d0b84a2cc1ed6c127c0**`
+   `https://www.notion.so/YOUR_DATABASE_ID`
 3. Ermittle deine Data Source ID über das Notion MCP-Tool (`notion-fetch` auf der Datenbank-URL)
 
 ### Schritt 3: SKILL.md konfigurieren
@@ -71,6 +82,8 @@ Erstelle eine neue Notion-Datenbank (oder dupliziere eine Vorlage) mit diesen Ei
 Database ID:    YOUR_DATABASE_ID      → deine tatsächliche Datenbank-ID
 Data Source ID: YOUR_DATA_SOURCE_ID   → deine tatsächliche Data Source ID
 ```
+
+Behalte die konfigurierte Kopie für dich und committe keine echten IDs in einen öffentlichen Fork.
 
 ### Schritt 4: In Claude hochladen
 
@@ -90,6 +103,7 @@ Sobald der Skill aktiv ist, sprich einfach natürlich:
 «Lass uns das Weekly machen»
 «Was habe ich gerade aktiv?»
 «Friere die Idee X ein»
+«Die Idee X ist umgesetzt»
 «Welche Ideen habe ich schon lange nicht mehr angeschaut?»
 ```
 
@@ -106,7 +120,9 @@ Claude stellt die minimal notwendigen Fragen und schreibt direkt in Notion.
     ↓
 🗺️ Plan         Die nächsten 3 Schritte sind geplant.
     ↓
-🚀 Aktiv        In Bearbeitung. Hat eine Deadline. MAX. 3 GLEICHZEITIG.
+🚀 Aktiv        In Bearbeitung. Hat eine Deadline. Keine feste Obergrenze; Focus setzt Prioritäten.
+    ↓
+✅ Umgesetzt    Abgeschlossen. Ergebnis vermerkt.
     
 ❄️ Eingefroren  Bewusst pausiert. Datum und Grund vermerkt.
 ```
@@ -132,7 +148,7 @@ idea-cockpit-skill/
 |---|---|---|
 | Neue Idee erfassen | «Ich habe eine Idee: ...» | ~30 Sekunden |
 | Weekly Ritual | «Lass uns das Weekly machen» | ~15 Minuten |
-| Idee befördern/einfrieren | «Einfrieren X» / «X auf Aktiv setzen» | ~1 Minute |
+| Idee befördern/einfrieren/abschliessen | «Einfrieren X» / «X auf Aktiv setzen» / «X ist umgesetzt» | ~1 Minute |
 | Quarterly Review | Manueller Trigger | ~30 Minuten |
 
 ---

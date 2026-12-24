@@ -21,6 +21,8 @@ privately and never published here; their changes are included below.
 - Weekly Ritual loads entries via `notion-query-data-sources` (SQL), hides Frozen and
   Implemented ideas, and checks the Focus list
 - Quarterly review archives sparks with a note in the page body
+- Freezing an idea removes Focus; the Weekly also lists frozen or implemented ideas that
+  still have Focus, so the limit is counted correctly
 
 ### Added
 - Focus rule: max. 7 entries, of which max. 3 strategic bets, only with Next Step and

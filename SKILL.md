@@ -146,7 +146,9 @@ Steps:
 Steps:
 1. Load entries via `notion-query-data-sources` (SQL) in one call: Title, url, Maturity,
    Area, Next Step, Focus, Review Date, Last Moved, plus Tags and the four scores if they
-   exist; `WHERE "Maturity" IS NULL OR "Maturity" NOT IN ('❄️ Frozen','✅ Implemented')`.
+   exist; `WHERE "Maturity" IS NULL OR "Maturity" NOT IN ('❄️ Frozen','✅ Implemented') OR
+   "Focus" = '__YES__'`. Frozen or implemented entries that still have Focus show up only
+   to remove their Focus; do not triage them.
    Date properties are exposed as expanded columns (`"date:Review Date:start"`).
    (Priority Score cannot be queried via SQL: derive it from the four numbers or use
    `notion-fetch` per entry. If SQL is not available on your Notion plan, query the
@@ -182,6 +184,7 @@ When freezing:
 - Set maturity to ❄️
 - Add a note as the first line of the page body (`notion-update-page`, `insert_content`,
   position start): «❄️ Frozen: [Month Year] — Reason: ...»
+- Remove Focus so the slot becomes free again
 
 When completing:
 - Set maturity to ✅ Implemented, and Status (if present) to `Done`
@@ -259,6 +262,7 @@ quality control. The skill works fully without these companions.
 - ❌ Elaborating an idea before it is captured
 - ❌ Tolerating more Focus entries or strategic bets than the limit allows
 - ❌ Setting Focus without Next Step or Review Date
+- ❌ Leaving Focus set on frozen or implemented ideas
 - ❌ Requiring a Next Step for Sparks
 - ❌ Running Weekly without querying Notion
 - ❌ Deleting without user confirmation
